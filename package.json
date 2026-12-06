@@ -44,5 +44,8 @@
 		"vite": "^8.4.1",
 		"vite-tsconfig-paths": "6.1.1",
 		"wrangler": "^4.168.0"
+	},
+	"overrides": {
+		"ws": "8.23.1"
 	}
 }

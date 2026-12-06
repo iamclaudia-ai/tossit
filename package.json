@@ -24,7 +24,7 @@
 		"@simplewebauthn/server": "^14.1.0",
 		"aws4fetch": "^1.0.20",
 		"drizzle-orm": "^0.45.4",
-		"isbot": "5.2.4",
+		"isbot": "5.2.5",
 		"nanoid": "^6.0.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
@@ -41,7 +41,7 @@
 		"drizzle-kit": "^0.31.11",
 		"tailwindcss": "4.3.5",
 		"typescript": "7.0.2",
-		"vite": "^8.3.8",
+		"vite": "^8.4.1",
 		"vite-tsconfig-paths": "6.1.1",
 		"wrangler": "^4.168.0"
 	}

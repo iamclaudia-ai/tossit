@@ -1,2 +1,6 @@
 [tools]
-node = "26.13.1"
+# 26.15.1 skips the 3-day release-age window: it fixes CVE-2026-143945, a critical
+# JSON.parse() memory corruption in every earlier 26.x (released 2026-12-17, see
+# https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
+# The exemption is this exact version only, and it lapses once 26.15.1 is 3 days old.
+node = "26.15.1"

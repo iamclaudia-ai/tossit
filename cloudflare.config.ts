@@ -22,11 +22,13 @@ export default defineConfig({
 		},
 
 		/**
-		 * Custom domain only. workersDev is off on purpose: a second public origin would mean
-		 * download links exist at two hostnames, and passkeys would break there anyway because
-		 * the WebAuthn rpID must match the domain exactly.
+		 * Custom domain only. workersDev and previewUrls are off on purpose: a second public
+		 * origin would mean download links exist at two hostnames, and passkeys would break there
+		 * anyway because the WebAuthn rpID must match the domain exactly. Preview and version URLs
+		 * live on workers.dev even with workersDev off, so they're pinned off too.
 		 */
 		workersDev: false,
+		previewUrls: false,
 		domains: ["tossit.sh"],
 
 		/** Daily cleanup: expired files, abandoned multipart uploads, dead invites/OTPs/sessions. */

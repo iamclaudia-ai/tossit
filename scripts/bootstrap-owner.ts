@@ -47,7 +47,9 @@ type RawResult = {
  */
 function d1(sql: string, params: string[] = []): Record<string, unknown>[] {
 	const args = ["cf", "d1", "raw", DATABASE_ID, "--quiet", "--sql", sql];
-	for (const param of params) args.push("--params", param);
+	// `--params=value`, not `--params value`: a nanoid can start with `-`, which cf would parse
+	// as a flag.
+	for (const param of params) args.push(`--params=${param}`);
 	if (!remote) args.push("--local");
 	const out = execFileSync("bunx", args, {
 		encoding: "utf8",

@@ -13,8 +13,7 @@ import type { FileRow } from "~/db/schema";
 export type DownloadRejection = "missing" | "expired" | "exhausted";
 
 export type DownloadResolution =
-	| { ok: true; file: FileRow }
-	| { ok: false; reason: DownloadRejection };
+	{ ok: true; file: FileRow } | { ok: false; reason: DownloadRejection };
 
 export async function resolveDownloadable(
 	env: Env,

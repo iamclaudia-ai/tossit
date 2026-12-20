@@ -104,9 +104,7 @@ export async function approveDeviceAuth(
 }
 
 export type PollResult =
-	| { status: "pending" }
-	| { status: "expired" }
-	| { status: "ready"; token: string };
+	{ status: "pending" } | { status: "expired" } | { status: "ready"; token: string };
 
 export async function pollDeviceAuth(env: Env, deviceCode: string): Promise<PollResult> {
 	const db = getDb(env);

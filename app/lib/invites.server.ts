@@ -15,8 +15,7 @@ import { timingSafeEqual } from "./tokens";
 export type InviteRejection = "missing" | "revoked" | "expired" | "used";
 
 export type InviteResolution =
-	| { ok: true; invite: Invite }
-	| { ok: false; reason: InviteRejection };
+	{ ok: true; invite: Invite } | { ok: false; reason: InviteRejection };
 
 export async function resolveInvite(env: Env, code: string): Promise<InviteResolution> {
 	// Reject implausible input before touching the database.

@@ -1,6 +1,6 @@
 # Checks every PR and push to main; publishes the CLI (@iamclaudia/tossit, in
 # cli/) to npm when a cli-v* tag is pushed. The app deploys separately with
-# wrangler, so CLI releases get their own tag prefix.
+# `cf deploy`, so CLI releases get their own tag prefix.
 #
 # Publishing uses npm trusted publishing (OIDC): npmjs.com trusts this workflow
 # file by name, so no npm token is stored anywhere. Renaming this file breaks

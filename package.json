@@ -8,11 +8,11 @@
 		"build": "react-router build",
 		"check": "biome check .",
 		"check:fix": "biome check --write .",
-		"cf-typegen": "wrangler types && react-router typegen",
+		"cf-typegen": "cf workers types && react-router typegen",
 		"db:generate": "drizzle-kit generate",
-		"db:migrate": "wrangler d1 migrations apply tossit --local",
-		"db:migrate:remote": "wrangler d1 migrations apply tossit --remote",
-		"deploy": "wrangler deploy",
+		"db:migrate": "cf d1 migrations apply c4562c60-0716-48bb-b92a-d32f77c5b6f1 --local --dir drizzle/migrations",
+		"db:migrate:remote": "cf d1 migrations apply c4562c60-0716-48bb-b92a-d32f77c5b6f1 --dir drizzle/migrations",
+		"deploy": "cf deploy",
 		"dev": "react-router dev",
 		"preview": "bun run build && vite preview",
 		"typecheck": "bun run cf-typegen && tsc -b",
@@ -32,17 +32,17 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
-		"@cloudflare/vite-plugin": "1.72.1",
+		"@cloudflare/vite-plugin": "2.1.1",
 		"@react-router/dev": "8.5.5",
 		"@tailwindcss/vite": "4.3.5",
 		"@types/node": "^26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
+		"cf": "1.1.0",
 		"drizzle-kit": "^0.31.11",
 		"tailwindcss": "4.3.5",
 		"typescript": "7.0.2",
 		"vite": "^8.4.4",
-		"vite-tsconfig-paths": "6.1.1",
-		"wrangler": "^4.171.0"
+		"vite-tsconfig-paths": "6.1.1"
 	}
 }

@@ -11,8 +11,9 @@ import { bindings, defineConfig, triggers } from "cf/config";
 export default defineConfig({
 	worker: {
 		name: "tossit",
-		// Highest date the installed workerd supports. Bumping past it makes local dev silently
-		// fall back, so dev and prod would run different semantics.
+		// Pinned: moving it changes runtime semantics, so bump it in a change of its own. Never set
+		// it past the newest date the installed workerd supports, or local dev silently falls back
+		// and dev and prod run different semantics.
 		compatibilityDate: "2025-11-25",
 		compatibilityFlags: ["nodejs_compat"],
 		entrypoint: "./workers/app.ts",

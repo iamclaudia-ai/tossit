@@ -109,6 +109,7 @@ also be run on demand from **Settings → Maintenance**, which reports exactly w
 bun run deploy
 ```
 
-Secrets are declared in `cloudflare.config.ts` and set with `cf workers secrets update` (or
-`cf deploy --secrets-file`) — see `.dev.vars.example` for the list. `SESSION_SECRET` must be different in production; sharing a
+Secrets are declared in `cloudflare.config.ts` (see `.dev.vars.example` for the list). Set their
+production values with `cf deploy --secrets-file <file>`, which reads a dotenv file and keeps the
+values out of your shell history. `SESSION_SECRET` must be different in production; sharing a
 signing key means a dev session cookie is valid in production.

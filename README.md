@@ -59,10 +59,10 @@ deploy: until that passkey exists, anyone who reaches the site could claim the o
 ### Cloudflare resources
 
 ```sh
-wrangler login
-wrangler d1 create tossit          # put the returned id in wrangler.jsonc
-wrangler r2 bucket create tossit-files
-wrangler r2 bucket cors put tossit-files --file r2-cors.json
+bunx cf auth login
+bunx cf d1 create                  # put the returned id in cloudflare.config.ts and the db:migrate scripts
+bunx cf r2 buckets create          # name it tossit-files
+# then set the bucket's CORS policy from r2-cors.json (it must expose ETag)
 bun run db:migrate:remote
 ```
 
@@ -80,7 +80,7 @@ bucket, so a local simulation would 404 on files that plainly exist.
 | `bun run db:generate` | Generate a migration from `app/db/schema.ts`        |
 | `bun run db:migrate`  | Apply migrations locally (`:remote` for production) |
 | `bun run cli:build`   | Build the CLI to `cli/dist`                         |
-| `bun run deploy`      | `wrangler deploy`                                   |
+| `bun run deploy`      | `cf deploy` (builds, then uploads)                  |
 
 `bun run scripts/r2-roundtrip.ts 250` uploads a 250 MB file through the real multipart path and
 compares SHA-256 on the way back — useful for confirming storage credentials and CORS.
@@ -109,6 +109,7 @@ also be run on demand from **Settings → Maintenance**, which reports exactly w
 bun run deploy
 ```
 
-Secrets are set with `wrangler secret bulk` or `wrangler secret put` — see
-`.dev.vars.example` for the list. `SESSION_SECRET` must be different in production; sharing a
+Secrets are declared in `cloudflare.config.ts` (see `.dev.vars.example` for the list). Set their
+production values with `cf deploy --secrets-file <file>`, which reads a dotenv file and keeps the
+values out of your shell history. `SESSION_SECRET` must be different in production; sharing a
 signing key means a dev session cookie is valid in production.

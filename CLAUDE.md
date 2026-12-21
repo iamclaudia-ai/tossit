@@ -7,10 +7,11 @@ Live at <https://tossit.sh>. See README.md for setup, scripts, and deployment.
 
 React Router v8 (framework mode, SSR) on Cloudflare Workers. D1 + Drizzle for metadata, R2 for
 bytes, passkeys for auth, Tailwind v4, bun. One Worker serves the app, the download stream, and
-the nightly cron.
+the nightly cron. The Worker config is `cloudflare.config.ts` (Vite plugin v2), and `cf`
+deploys it.
 
 Bun installs packages and runs the scripts, but the toolchain that builds and deploys the Worker
-(react-router, wrangler, Vite) runs on Node, so Node is pinned in `mise.toml` (26, the current
+(react-router, `cf`, Vite) runs on Node, so Node is pinned in `mise.toml` (26, the current
 LTS) and CI reads the same file. `@types/node` follows that major. The Worker itself runs on
 workerd with `nodejs_compat`, not on Node.
 
@@ -34,8 +35,9 @@ works until it doesn't.
   indefinitely, and nothing else reclaims them except the nightly reconcile.
 - The bucket CORS policy **must** expose `ETag`. Without it the browser can't read part ETags
   and completion fails with no useful error.
-- In local dev the R2 binding is `"remote": true`, because presigned uploads always land in the
-  real bucket. D1 stays local, so dev metadata never touches production.
+- In local dev the R2 binding is `dev: { remote: true }` (`cloudflare.config.ts`), because
+  presigned uploads always land in the real bucket. D1 stays local, so dev metadata never
+  touches production.
 
 ### Secrets and tokens
 
@@ -113,7 +115,7 @@ works until it doesn't.
 - `bun run check` and `bun run typecheck` should both be clean before committing.
 - Run the dev server as its own isolated command. Backgrounding it inside a command that also
   does other work orphans the process and wedges the tmux pane.
-- Test scripts should batch their D1 statements — each `wrangler d1 execute` is a process
+- Test scripts should batch their D1 statements — each D1 CLI call is a process
   launch, and dozens of them in a loop is what jams the shell.
 - No virus scanning, by design: uploaders are invited and trusted. The download page shows the
   original filename and size, and never starts a download on its own (previews are views, see

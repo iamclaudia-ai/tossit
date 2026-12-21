@@ -9,6 +9,13 @@
 import { bindings, defineConfig, triggers } from "cf/config";
 
 export default defineConfig({
+	/**
+	 * 3VOtech, which owns tossit-files and the tossit D1. A Cloudflare login that sees more than
+	 * one account otherwise stops the dev server's remote R2 and `cf deploy` with "More than one
+	 * account available". CLOUDFLARE_ACCOUNT_ID still wins, and a deploy fails if they differ.
+	 */
+	accountId: "c962d98b21bb7fa9be36ceda8ba37df3",
+
 	worker: {
 		name: "tossit",
 		// Pinned: moving it changes runtime semantics, so bump it in a change of its own. Never set
